@@ -1,0 +1,33 @@
+<?php
+
+return [
+    'accepted' => 'Debes aceptar :attribute.',
+    'before_or_equal' => 'La :attribute no puede ser posterior a hoy.',
+    'confirmed' => 'La confirmación de :attribute no coincide.',
+    'date_format' => 'La :attribute tiene un formato incorrecto.',
+    'email' => 'Escribe un correo válido.',
+    'exists' => 'Selecciona un valor válido para :attribute.',
+    'in' => 'Selecciona un valor válido para :attribute.',
+    'integer' => 'Selecciona un valor válido para :attribute.',
+    'max' => ['string' => 'El campo :attribute admite hasta :max caracteres.'],
+    'min' => ['string' => 'El campo :attribute requiere al menos :min caracteres.'],
+    'regex' => 'Escribe un monto con hasta dos decimales, sin separador de miles.',
+    'required' => 'El campo :attribute es obligatorio.',
+    'string' => 'El campo :attribute debe ser texto.',
+    'unique' => 'Este valor de :attribute ya está en uso.',
+    'attributes' => [
+        'email' => 'correo',
+        'name' => 'nombre',
+        'password' => 'contraseña',
+        'account_id' => 'cuenta',
+        'category_id' => 'categoría',
+        'occurred_on' => 'fecha',
+        'amount' => 'monto',
+        'note' => 'nota',
+        'type' => 'tipo',
+        'kind' => 'tipo de cuenta',
+        'theme' => 'tema',
+        'consent' => 'el envío de la pregunta',
+        'message' => 'pregunta',
+    ],
+];
