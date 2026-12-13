@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="vendor/autoload.php" colors="true">
+    <testsuites>
+        <testsuite name="TUCONTROL"><directory>tests/Feature</directory></testsuite>
+    </testsuites>
+    <php>
+        <env name="APP_ENV" value="testing" force="true"/>
+        <env name="APP_KEY" value="base64:dHVjb250cm9sLXBydWViYXMtbG9jYWxlcy0wMDAwMDA=" force="true"/>
+        <env name="APP_DEBUG" value="false" force="true"/>
+        <env name="DB_CONNECTION" value="sqlite" force="true"/>
+        <env name="DB_DATABASE" value=":memory:" force="true"/>
+        <env name="CACHE_STORE" value="array" force="true"/>
+        <env name="SESSION_DRIVER" value="array" force="true"/>
+        <env name="ASSISTANT_MODE" value="demo" force="true"/>
+        <env name="VOICE_LOCAL" value="false" force="true"/>
+        <env name="OPENAI_API_KEY" value="" force="true"/>
+    </php>
+</phpunit>

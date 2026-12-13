@@ -1,0 +1,6 @@
+{
+  "name": "tucontrol",
+  "private": true,
+  "scripts": { "build": "node scripts/assets.mjs" },
+  "dependencies": { "bootstrap": "5.3.8", "chart.js": "4.5.1" }
+}

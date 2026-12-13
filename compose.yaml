@@ -1,0 +1,126 @@
+name: tucontrol
+
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${TUCONTROL_PORT:-8000}:8000"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_URL: "http://127.0.0.1:${TUCONTROL_PORT:-8000}"
+      APP_KEY: "${TUCONTROL_APP_KEY:?Ejecuta scripts/docker-configurar.ps1}"
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_DATABASE: tucontrol
+      DB_USERNAME: tucontrol_app
+      DB_PASSWORD: "${TUCONTROL_DB_PASSWORD:?Ejecuta scripts/docker-configurar.ps1}"
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      LOG_CHANNEL: stderr
+      MAIL_MAILER: smtp
+      MAIL_HOST: mailpit
+      MAIL_PORT: "1025"
+      MAIL_FROM_ADDRESS: tucontrol@example.test
+      MAIL_PREVIEW_URL: "http://127.0.0.1:${TUCONTROL_MAILPIT_PORT:-8025}"
+      OPENAI_API_KEY: "${TUCONTROL_OPENAI_API_KEY:-}"
+      OLLAMA_URL: "${TUCONTROL_OLLAMA_URL:-http://ollama:11434}"
+      OLLAMA_MODEL: "${TUCONTROL_OLLAMA_MODEL:-qwen2.5:1.5b}"
+      VOICE_NARRATION: "true"
+      VOICE_PREVIEW_URL: http://voice-preview:8080/preview
+      VOICE_WHISPER: "true"
+      ASSISTANT_LOCAL_URL: "${TUCONTROL_ASSISTANT_LOCAL_URL:-http://language:8080/v1/chat/completions}"
+      ASSISTANT_LOCAL_MODEL: "${TUCONTROL_ASSISTANT_LOCAL_MODEL:-}"
+      ASSISTANT_MODE: "${TUCONTROL_ASSISTANT_MODE:-local}"
+      ASSISTANT_OPENAI_API_KEY: "${TUCONTROL_ASSISTANT_OPENAI_API_KEY:-}"
+      ASSISTANT_OPENAI_MODEL: "${TUCONTROL_ASSISTANT_OPENAI_MODEL:-}"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh", "-c", "php artisan migrate --force && exec php artisan serve --host=0.0.0.0 --port=8000 --no-reload"]
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8000/up') === false ? 1 : 0);"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama-models:/root/.ollama
+    restart: unless-stopped
+
+  voice-preview:
+    image: tucontrol-app:latest
+    command: ["/opt/voice/bin/python", "scripts/transcribe.py", "--serve"]
+    restart: unless-stopped
+
+  narration:
+    build: ./voice-output
+    restart: unless-stopped
+
+  speech:
+    image: ghcr.io/ggml-org/whisper.cpp:main
+    volumes:
+      - speech-models:/models
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        if [ ! -s /models/ggml-base.bin ]; then
+          curl -fL --retry 3 https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin -o /models/base.part
+          mv /models/base.part /models/ggml-base.bin
+        fi
+        exec whisper-server --host 0.0.0.0 --port 8080 -l es -t 4 -m /models/ggml-base.bin
+    restart: unless-stopped
+
+  language:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    environment:
+      LLAMA_CACHE: /models
+    volumes:
+      - language-models:/models
+    command: ["-hf", "Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M", "--host", "0.0.0.0", "--port", "8080", "-c", "4096", "-np", "1", "-t", "4"]
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: tucontrol
+      MYSQL_USER: tucontrol_app
+      MYSQL_PASSWORD: "${TUCONTROL_DB_PASSWORD:?Ejecuta scripts/docker-configurar.ps1}"
+      MYSQL_ROOT_PASSWORD: "${TUCONTROL_DB_ROOT_PASSWORD:?Ejecuta scripts/docker-configurar.ps1}"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql --protocol=TCP -h 127.0.0.1 -u \"$$MYSQL_USER\" \"$$MYSQL_DATABASE\" --execute='SELECT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    profiles: ["tools"]
+    ports:
+      - "127.0.0.1:${TUCONTROL_PMA_PORT:-8082}:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: "3306"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:${TUCONTROL_MAILPIT_PORT:-8025}:8025"
+    environment:
+      MP_MAX_MESSAGES: "100"
+
+volumes:
+  ollama-models:
+  speech-models:
+  language-models:
+  mysql-data:
