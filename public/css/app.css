@@ -1,0 +1,52 @@
+[data-bs-theme="light"] { --page: #edf2fa; --surface: #fff; --ink: #172743; --line: #dce5f1; --accent: #184bb5; }
+[data-bs-theme="dark"] { --page: #10192b; --surface: #19253c; --ink: #f1f5ff; --line: #33425c; --accent: #a7c5ff; }
+body { background: var(--page); color: var(--ink); }
+.shell { min-height: 100vh; }
+.shell-private { display: grid; grid-template-columns: 230px minmax(0, 1fr); }
+.sidebar { background: #0b1e42; color: #fff; padding: 1.5rem; }
+.shell-private .sidebar { position: sticky; top: 0; height: 100vh; overflow: auto; display: flex; flex-direction: column; gap: 1rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; color: #fff; text-decoration: none; letter-spacing: .06em; font-weight: 800; }
+.brand-mark { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: .65rem; background: #2358bf; }
+.side-caption { font-size: .68rem; font-weight: 700; letter-spacing: .12em; color: #b9cff7; margin: 1.5rem 0 0; }
+.sidebar nav, .side-footer { display: grid; gap: .5rem; }
+.sidebar nav a { color: #e7efff; padding: .65rem .75rem; border-radius: .55rem; text-decoration: none; }
+.sidebar nav a:hover, .sidebar nav a[aria-current] { background: #1b3871; }
+.side-footer { margin-top: auto; }
+.main { width: min(100%, 1440px); margin-inline: auto; padding: clamp(1rem, 3vw, 2.5rem); }
+.hero { padding: clamp(1.25rem, 3vw, 2rem); background: linear-gradient(115deg, #0c2048, #1b4696); color: #fff; border-radius: 1rem; margin-bottom: 1.15rem; overflow-wrap: anywhere; }
+.hero h1, .auth-intro h1 { font-weight: 800; letter-spacing: -.035em; }
+.eyebrow { font-size: .73rem; letter-spacing: .12em; font-weight: 800; text-transform: uppercase; margin-bottom: .6rem; }
+.hero .eyebrow { color: #c5d9ff; }
+.panel { min-width: 0; padding: clamp(1rem, 2vw, 1.5rem); background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
+.panel h2 { font-size: 1.1rem; font-weight: 750; margin-bottom: .65rem; }
+.stats, .dashboard-grid, .auth-grid { display: grid; gap: 1rem; }
+.stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1rem; }
+.dashboard-grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: start; }
+.stat strong { font-size: clamp(1.25rem, 2.4vw, 2rem); overflow-wrap: anywhere; }
+.stack { display: grid; gap: .7rem; }
+.stack .form-label { margin: 0; min-width: 0; }
+.stack .form-control, .stack .form-select { margin-top: .25rem; }
+.form-pair { display: grid; gap: .7rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.empty { padding: 1rem; border: 1px dashed var(--line); border-radius: .7rem; color: var(--bs-secondary-color); }
+.chart { height: 275px; }
+.auth-grid { max-width: 1000px; margin: 2rem auto; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1rem, 5vw, 4rem); }
+.auth-intro .eyebrow { color: var(--accent); }
+.auth-intro h1 { font-size: clamp(2rem, 5vw, 4.5rem); }
+.chat-panel { max-width: 52rem; }
+#chat-log:not(:empty) { display: grid; gap: .7rem; max-height: 50vh; overflow-y: auto; margin-bottom: 1rem; }
+.chat-line { background: var(--page); border: 1px solid var(--line); border-radius: .7rem; padding: .75rem; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-line strong { display: block; color: var(--accent); }
+.table td, .list-group-item { overflow-wrap: anywhere; }
+@media (max-width: 960px) {
+    .shell-private { display: block; }
+    .shell-private .sidebar { position: static; height: auto; display: flex; flex-direction: row; align-items: center; flex-wrap: wrap; overflow: visible; }
+    .side-caption { display: none; }
+    .sidebar nav, .side-footer { display: flex; flex-wrap: wrap; }
+}
+@media (max-width: 650px) {
+    .stats, .dashboard-grid, .auth-grid { grid-template-columns: 1fr; }
+    .auth-grid { margin-top: .5rem; }
+}
+.chat-exchange { display: grid; gap: .55rem; padding: .4rem .25rem; }
+.chat-user { margin-inline-start: clamp(0rem, 5vw, 3rem); border-inline-start: .2rem solid var(--accent); }
+.chat-review { display: flex; flex-wrap: wrap; gap: .5rem; }

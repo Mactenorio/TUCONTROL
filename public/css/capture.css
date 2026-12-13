@@ -1,0 +1,8 @@
+.capture-heading {padding:clamp(1.4rem,4vw,3rem);border-radius:1.35rem;background:radial-gradient(ellipse at 95% 110%,#5e4191 0,transparent 49%),linear-gradient(118deg,#14264e,#214877);color:white;margin-bottom:1.25rem}
+.capture-heading :is(p,.eyebrow){color:#dde9ff}
+.capture-grid .panel {border-radius:1.2rem;box-shadow:0 .55rem 1.65rem #17254612}
+.capture-grid [data-ai-dictation]{padding:1rem;border-radius:.9rem;background:var(--bs-tertiary-bg);border-inline-start:4px solid #9777db}
+.capture-grid [data-record-url]{border-radius:2rem;padding:.65rem 1.35rem;background:#6042a0;border-color:#6042a0;color:white}
+.capture-grid [data-record-url]:focus-visible{outline:3px solid #a88ee0;outline-offset:3px}
+.capture-grid textarea{padding:.9rem;border-radius:.8rem}
+.capture-grid [data-record-url][aria-pressed="true"]{background:#984151;border-color:#984151}
